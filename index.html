@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>nydpt_read | 물리치료 논문 읽어주는 남자</title>
+<meta name="description" content="미국 물리치료사(DPT)가 물리치료·재활·운동 논문을 쉽게 풀어 전하는 @nydpt_read의 전자책과 Amazon 도서, 협업 문의 링크.">
+<meta name="theme-color" content="#0D1117">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="nydpt_read | 물리치료 논문 읽어주는 남자">
+<meta property="og:description" content="물리치료·재활·운동 논문을 쉽게. 전자책 가이드 · Amazon 도서 · 협업 문의">
+<meta property="og:url" content="https://nydpt-read.github.io/links/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0D1117;
+    --card:#161B22;
+    --card-hi:#1C232D;
+    --line:rgba(240,246,252,.10);
+    --text:#F0F6FC;
+    --muted:#9BA6B2;
+    --mint:#3FE0C5;
+    --mint-soft:rgba(63,224,197,.12);
+    --mint-line:rgba(63,224,197,.35);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:
+      radial-gradient(120% 60% at 50% -10%, rgba(63,224,197,.16) 0%, rgba(13,17,23,0) 60%),
+      var(--bg);
+    color:var(--text);
+    font-family:"Noto Sans KR",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    line-height:1.5;
+    min-height:100vh;
+  }
+  .wrap{
+    width:100%;
+    max-width:430px;
+    margin:0 auto;
+    padding:36px 18px calc(36px + env(safe-area-inset-bottom));
+  }
+
+  /* ───── Header ───── */
+  header{text-align:center;padding:4px 6px 26px}
+  .avatar{
+    width:82px;height:82px;margin:0 auto 14px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(145deg,#18212B 0%,#0F161E 100%);
+    border:1.5px solid var(--mint-line);
+    box-shadow:0 0 0 5px rgba(63,224,197,.07), 0 12px 30px rgba(0,0,0,.45);
+    font-weight:800;font-size:21px;letter-spacing:.5px;color:var(--mint);
+  }
+  h1{margin:0;font-size:23px;font-weight:800;letter-spacing:-.01em}
+  .tagline{margin:4px 0 0;font-size:14px;font-weight:700;color:var(--mint)}
+  .bio{margin:12px auto 0;max-width:330px;font-size:13.5px;color:var(--muted);word-break:keep-all}
+  .bio strong{color:#D5DEE8;font-weight:500}
+
+  /* ───── Sections ───── */
+  section{margin-top:24px}
+  .sec-label{
+    display:flex;align-items:center;gap:8px;
+    margin:0 4px 10px;font-size:12px;font-weight:700;letter-spacing:.08em;
+    color:var(--mint);
+  }
+  .sec-label::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--mint-line),rgba(63,224,197,0))}
+  .sec-note{margin:-4px 4px 12px;font-size:12px;color:var(--muted)}
+
+  /* ───── Link buttons ───── */
+  .stack{display:flex;flex-direction:column;gap:10px}
+  a.btn{
+    display:flex;align-items:center;gap:12px;
+    padding:14px 14px 14px 13px;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:16px;
+    color:var(--text);text-decoration:none;
+    transition:background .15s ease,border-color .15s ease,transform .15s ease;
+    min-height:62px;
+  }
+  a.btn:active,a.btn:hover{background:var(--card-hi);border-color:var(--mint-line)}
+  a.btn:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+  .ico{
+    flex:0 0 42px;height:42px;width:42px;border-radius:12px;
+    display:flex;align-items:center;justify-content:center;
+    background:var(--mint-soft);
+    font-size:20px;line-height:1;
+  }
+  .txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+  .txt strong{font-size:14.5px;font-weight:700;line-height:1.35;letter-spacing:-.01em}
+  .txt small{font-size:11.5px;font-weight:400;color:var(--muted);line-height:1.4}
+  .arr{flex:0 0 auto;color:var(--mint);font-size:16px;font-weight:700;opacity:.85}
+
+  /* ───── Amazon books ───── */
+  .books{display:flex;flex-direction:column;gap:10px}
+  .book{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:13px 14px;
+  }
+  .book-top{display:flex;align-items:center;gap:12px}
+  .book-top .txt strong{font-size:14px}
+  .book-top .txt small{font-size:11.5px}
+  .book-links{display:flex;gap:8px;margin:10px 0 0 54px}
+  .pill{
+    display:inline-flex;align-items:center;justify-content:center;gap:4px;
+    padding:8px 12px;border-radius:999px;
+    font-size:12px;font-weight:700;text-decoration:none;
+    color:var(--mint);background:var(--mint-soft);
+    border:1px solid var(--mint-line);
+    min-height:34px;
+  }
+  .pill:active,.pill:hover{background:rgba(63,224,197,.2)}
+  .pill:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+  .pill.disabled{color:#7D8894;background:rgba(155,166,178,.08);border-color:var(--line);pointer-events:none}
+
+  /* ───── Collab card ───── */
+  .collab{
+    background:linear-gradient(160deg,rgba(63,224,197,.10) 0%,var(--card) 55%);
+    border:1px solid var(--mint-line);
+    border-radius:18px;padding:16px 16px 14px;
+  }
+  .collab h2{margin:0 0 6px;font-size:15.5px;font-weight:800;letter-spacing:-.01em}
+  .collab p{margin:0 0 8px;font-size:12.5px;color:#C5D0DB;word-break:keep-all}
+  .collab p:last-of-type{margin-bottom:0}
+  .collab .trust{
+    margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);
+    font-size:12px;color:var(--muted);
+  }
+  .collab .actions{display:flex;flex-direction:column;gap:9px;margin-top:14px}
+  a.cta{
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    min-height:50px;border-radius:14px;text-decoration:none;
+    font-size:14px;font-weight:700;
+    background:var(--mint);color:#06221D;
+    transition:filter .15s ease;
+  }
+  a.cta:active,a.cta:hover{filter:brightness(1.07)}
+  a.ghost{
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    min-height:48px;border-radius:14px;text-decoration:none;
+    font-size:13.5px;font-weight:700;
+    color:var(--text);background:rgba(255,255,255,.04);
+    border:1px solid var(--line);
+  }
+  a.ghost:active,a.ghost:hover{background:rgba(255,255,255,.08)}
+  a.cta:focus-visible,a.ghost:focus-visible{outline:2px solid #fff;outline-offset:2px}
+
+  footer{margin-top:28px;text-align:center;font-size:11.5px;color:#6E7A86;line-height:1.7}
+  footer .dot{color:var(--mint);opacity:.8;padding:0 4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="avatar" aria-hidden="true">DPT</div>
+    <h1>@nydpt_read</h1>
+    <p class="tagline">뉴욕 DPT · 물리치료/재활/운동 논문 요약</p>
+    <p class="bio"><strong>미국 물리치료사(DPT)</strong>가 물리치료·재활·운동 논문을 누구나 이해할 수 있게 풀어 카드뉴스와 릴스로 전합니다.</p>
+  </header>
+
+  <section aria-labelledby="sec-guides">
+    <h2 class="sec-label" id="sec-guides">전자책 가이드</h2>
+    <div class="stack">
+
+      <a class="btn" href="https://kimpt.gumroad.com/l/golf-mobility-guide" target="_blank" rel="noopener">
+        <span class="ico" aria-hidden="true">🏌️</span>
+        <span class="txt">
+          <strong>골프 모빌리티 &amp; 부상방지 가이드</strong>
+          <small>5분 라운드 전 워밍업 · 스윙 회전 · 통증 없는 플레이</small>
+        </span>
+        <span class="arr" aria-hidden="true">→</span>
+      </a>
+
+      <a class="btn" href="https://kimpt.gumroad.com/l/racket-mobility-guide" target="_blank" rel="noopener">
+        <span class="ico" aria-hidden="true">🎾</span>
+        <span class="txt">
+          <strong>테니스·피클볼 팔꿈치·어깨 가이드</strong>
+          <small>5분 코트 워밍업 · 서브암 케어 · 통증 없는 플레이</small>
+        </span>
+        <span class="arr" aria-hidden="true">→</span>
+      </a>
+
+      <a class="btn" href="https://kimpt.gumroad.com/l/runner-injury-prevention-guide" target="_blank" rel="noopener">
+        <span class="ico" aria-hidden="true">🏃</span>
+        <span class="txt">
+          <strong>러너 무릎·발목·발 부상방지 가이드</strong>
+          <small>러닝 부하 · 흔한 부상 · 4주 근력 프로그램</small>
+        </span>
+        <span class="arr" aria-hidden="true">→</span>
+      </a>
+
+      <a class="btn" href="https://kimpt.gumroad.com/l/kids-growth-posture-guide" target="_blank" rel="noopener">
+        <span class="ico" aria-hidden="true">🧒</span>
+        <span class="txt">
+          <strong>어린이 키 성장·자세 가이드</strong>
+          <small>6–15세 부모를 위한 자세 교정 · 안전한 움직임</small>
+        </span>
+        <span class="arr" aria-hidden="true">→</span>
+      </a>
+
+    </div>
+  </section>
+
+  <section aria-labelledby="sec-books">
+    <h2 class="sec-label" id="sec-books">📚 Amazon 도서</h2>
+    <div class="books">
+
+      <div class="book">
+        <div class="book-top">
+          <span class="ico" aria-hidden="true">⛳</span>
+          <span class="txt">
+            <strong>1권 · 골프 모빌리티 &amp; 부상방지</strong>
+            <small>The Golfer's Mobility &amp; Injury-Prevention Playbook</small>
+          </span>
+        </div>
+        <div class="book-links">
+          <a class="pill" href="https://www.amazon.com/dp/B0HWNBXVTD" target="_blank" rel="noopener">Kindle →</a>
+          <a class="pill" href="https://www.amazon.com/dp/B0HX32ZT3T" target="_blank" rel="noopener">Paperback →</a>
+        </div>
+      </div>
+
+      <div class="book">
+        <div class="book-top">
+          <span class="ico" aria-hidden="true">🏓</span>
+          <span class="txt">
+            <strong>2권 · 테니스·피클볼 팔꿈치·어깨</strong>
+            <small>The Tennis &amp; Pickleball Elbow &amp; Shoulder Injury-Prevention Playbook</small>
+          </span>
+        </div>
+        <div class="book-links">
+          <a class="pill" href="https://www.amazon.com/dp/B0HWM15G53" target="_blank" rel="noopener">Kindle →</a>
+          <a class="pill" href="https://www.amazon.com/dp/B0HWRW6WDQ" target="_blank" rel="noopener">Paperback →</a>
+        </div>
+      </div>
+
+      <div class="book">
+        <div class="book-top">
+          <span class="ico" aria-hidden="true">👟</span>
+          <span class="txt">
+            <strong>3권 · 러너 무릎·발목·발 부상방지</strong>
+            <small>The Runner's Knee, Ankle &amp; Foot Injury-Prevention Playbook</small>
+          </span>
+        </div>
+        <div class="book-links">
+          <a class="pill" href="https://www.amazon.com/dp/B0HXX36N28" target="_blank" rel="noopener">Kindle →</a>
+        </div>
+      </div>
+
+      <div class="book">
+        <div class="book-top">
+          <span class="ico" aria-hidden="true">🧒</span>
+          <span class="txt">
+            <strong>5권 · 어린이 키 성장·자세</strong>
+            <small>The Kids' Growth, Posture &amp; Safe Movement Playbook</small>
+          </span>
+        </div>
+        <div class="book-links">
+          <a class="pill" href="https://www.amazon.com/dp/B0HX4HTMBJ" target="_blank" rel="noopener">Kindle →</a>
+          <a class="pill" href="https://www.amazon.com/dp/B0HXPNPVCR" target="_blank" rel="noopener">Paperback →</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section aria-labelledby="sec-collab">
+    <h2 class="sec-label" id="sec-collab">협업 · 문의</h2>
+    <div class="collab">
+      <h2>📩 브랜드 협업 · 강의 · 제휴 문의</h2>
+      <p>협업 가능 분야: 운동·재활·회복 용품, 건강 앱, 교육 콘텐츠</p>
+      <p class="trust">근거를 확인한 뒤에만 소개하며, 치료 효과를 과장하지 않습니다.</p>
+      <div class="actions">
+        <a class="cta" href="mailto:dongeon21@gmail.com?subject=%5Bnydpt_read%5D%20%ED%98%91%EC%97%85%20%EB%AC%B8%EC%9D%98">✉️ 이메일로 문의하기</a>
+        <a class="ghost" href="https://www.instagram.com/nydpt_read/" target="_blank" rel="noopener">📷 인스타그램 DM (@nydpt_read)</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 nydpt_read <span class="dot">·</span> 물리치료 논문 읽어주는 남자
+  </footer>
+
+</div>
+</body>
+</html>
